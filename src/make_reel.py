@@ -91,7 +91,9 @@ def cover(img, zoom, h=H):
     iw, ih = img.size
     scale = max(W / iw, h / ih) * zoom
     cw, ch = W / scale, h / scale
-    left, top = (iw - cw) / 2, (ih - ch) / 2
+    # 計算の端数で、切り出す範囲が写真の外(マイナス)にはみ出さないように、写真の中に収める
+    cw, ch = min(cw, iw), min(ch, ih)
+    left, top = max(0.0, (iw - cw) / 2), max(0.0, (ih - ch) / 2)
     return img.resize((W, h), Image.LANCZOS, box=(left, top, left + cw, top + ch))
 
 
